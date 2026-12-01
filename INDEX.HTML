@@ -1,422 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Class Website & Photo Gallery</title>
-    <style>
-        /* --- CSS Variables for easy theme changes --- */
-        :root {
-            --primary-color: #1a1a1a;
-            --accent-color: #4a90e2;
-            --bg-color: #f8f9fa;
-            --card-bg: #ffffff;
-            --text-main: #333333;
-            --text-muted: #666666;
-            --border-color: #eaeaea;
-        }
-
-        /* --- General Reset --- */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* --- Hero Section --- */
-        .hero-section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #ffffff 0%, #f0f2f5 100%);
-        }
-
-        .hero-section h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            letter-spacing: -1px;
-        }
-
-        .hero-section p {
-            font-size: clamp(1rem, 2vw, 1.25rem);
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            max-width: 600px;
-        }
-
-        .main-gallery-btn {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: #ffffff;
-            padding: 16px 40px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 50px;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-
-        .main-gallery-btn:hover {
-            background-color: var(--accent-color);
-            transform: translateY(-4px);
-            box-shadow: 0 15px 25px rgba(74, 144, 226, 0.3);
-        }
-
-        /* --- Gallery Section --- */
-        .gallery-section {
-            padding: 80px 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-            background-color: var(--card-bg);
-        }
-
-        .gallery-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .gallery-title {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        .gallery-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background-color: var(--accent-color);
-            margin: 15px auto 0;
-            border-radius: 2px;
-        }
-
-        /* --- Separated Filter Buttons --- */
-        .filter-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 40px;
-            padding: 0 10px;
-        }
-
-        .filter-btn {
-            background-color: transparent;
-            color: var(--text-muted);
-            border: 2px solid var(--border-color);
-            padding: 10px 24px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            white-space: nowrap; /* Prevents text from breaking */
-        }
-
-        .filter-btn:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-            background-color: rgba(74, 144, 226, 0.05);
-        }
-
-        .filter-btn.active {
-            background-color: var(--primary-color);
-            color: #fff;
-            border-color: var(--primary-color);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        /* --- Gallery Grid Layout --- */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #eee;
-            aspect-ratio: 4 / 3; /* Fixed aspect ratio for consistency */
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-        }
-
-        /* Hides images when filtered out */
-        .gallery-item.hidden {
-            display: none;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* Ensures image fills the box without stretching */
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.08); /* Smooth zoom effect */
-        }
-
-        /* Hover overlay to show it's clickable */
-        .gallery-item::after {
-            content: '🔍';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.5);
-            font-size: 2rem;
-            opacity: 0;
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-
-        .gallery-item:hover::after {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        /* --- Lightbox Modal --- */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.92);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            backdrop-filter: blur(5px);
-        }
-
-        .lightbox.active {
-            display: flex;
-            opacity: 1;
-        }
-
-        .lightbox-content {
-            max-width: 90%;
-            max-height: 85vh;
-            object-fit: contain; /* Ensures the whole image is visible */
-            border-radius: 8px;
-            box-shadow: 0 0 50px rgba(0,0,0,0.5);
-            transform: scale(0.95);
-            transition: transform 0.3s ease;
-        }
-
-        .lightbox.active .lightbox-content {
-            transform: scale(1);
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: #fff;
-            font-size: 45px;
-            font-weight: 300;
-            cursor: pointer;
-            transition: color 0.3s ease, transform 0.3s ease;
-            line-height: 1;
-            z-index: 10000;
-        }
-
-        .close-btn:hover {
-            color: var(--accent-color);
-            transform: rotate(90deg);
-        }
-
-        /* --- Footer --- */
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            background-color: var(--primary-color);
-            color: #aaa;
-            font-size: 0.9rem;
-        }
-
-        /* --- Mobile Responsiveness --- */
-        @media (max-width: 768px) {
-            .gallery-section {
-                padding: 60px 15px;
-            }
-            .gallery-grid {
-                grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
-                gap: 15px;
-            }
-            .gallery-item {
-                aspect-ratio: 1 / 1; /* Square on mobile for cleaner look */
-            }
-            .filter-container {
-                justify-content: flex-start;
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                padding-bottom: 10px;
-                -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-                justify-content: center; /* Keep centered if they fit */
-            }
-            .filter-container::-webkit-scrollbar {
-                display: none; /* Hide scrollbar */
-            }
-            .close-btn {
-                top: 15px;
-                right: 20px;
-                font-size: 35px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Class website — home page" />
+  <title>Home | Class Website</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Background slideshow -->
+  <div class="bg-slideshow" aria-hidden="true">
+    <div class="bg bg-1 active"></div>
+    <div class="bg bg-2"></div>
+    <div class="bg bg-3"></div>
+    <div class="bg bg-4"></div>
+    <div class="bg bg-5"></div>
+  </div>
 
-    <!-- 1. MAIN HOMEPAGE SECTION -->
-    <section class="hero-section">
-        <h1>Welcome to Our Class Website</h1>
-        <p>Explore our collection of street art, manga panels, and graffiti photography.</p>
-        
-        <a href="#gallery" class="main-gallery-btn">View Photo Gallery 📸</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Class Site</a>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="exercises.html">Exercises</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Welcome to Our Class Website</h1>
+      <p class="lead">A dark-mode, three-page site built with HTML, CSS, and JavaScript.</p>
+      <p><a class="btn" href="exercises.html">Try the exercises →</a></p>
     </section>
 
-    <!-- 2. PHOTO GALLERY SECTION -->
-    <section id="gallery" class="gallery-section">
-        <div class="gallery-header">
-            <h2 class="gallery-title">Photo Gallery</h2>
-        </div>
-        
-        <!-- SEPARATED FILTER BUTTONS -->
-        <div class="filter-container">
-            <button class="filter-btn active" onclick="filterGallery('all', this)">All Photos</button>
-            <button class="filter-btn" onclick="filterGallery('manga', this)">Manga & Art</button>
-            <button class="filter-btn" onclick="filterGallery('street', this)">Street Art</button>
-            <button class="filter-btn" onclick="filterGallery('pixel', this)">Pixel & Stencils</button>
-        </div>
-
-        <!-- GALLERY GRID -->
-        <div class="gallery-grid" id="gallery-grid">
-            
-            <!-- Manga Category -->
-            <div class="gallery-item" data-category="manga" onclick="openLightbox('images/image1.jpg')">
-                <img src="images/image1.jpg" alt="Manga Art">
-            </div>
-            <div class="gallery-item" data-category="manga" onclick="openLightbox('images/image2.jpg')">
-                <img src="images/image2.jpg" alt="Horror Manga">
-            </div>
-
-            <!-- Street Art Category -->
-            <div class="gallery-item" data-category="street" onclick="openLightbox('images/image4.jpg')">
-                <img src="images/image4.jpg" alt="Graffiti Wall">
-            </div>
-            <div class="gallery-item" data-category="street" onclick="openLightbox('images/image5.jpg')">
-                <img src="images/image5.jpg" alt="Street Wall Graffiti">
-            </div>
-            <div class="gallery-item" data-category="street" onclick="openLightbox('images/image7.jpg')">
-                <img src="images/image7.jpg" alt="Face Stencil">
-            </div>
-            <div class="gallery-item" data-category="street" onclick="openLightbox('images/image9.jpg')">
-                <img src="images/image9.jpg" alt="Chariot Mural">
-            </div>
-            <div class="gallery-item" data-category="street" onclick="openLightbox('images/image10.jpg')">
-                <img src="images/image10.jpg" alt="Brick Wall Graffiti">
-            </div>
-
-            <!-- Pixel & Stencil Category -->
-            <div class="gallery-item" data-category="pixel" onclick="openLightbox('images/image3.jpg')">
-                <img src="images/image3.jpg" alt="Space Invader Street Art">
-            </div>
-            <div class="gallery-item" data-category="pixel" onclick="openLightbox('images/image6.jpg')">
-                <img src="images/image6.jpg" alt="Stencil Art">
-            </div>
-            <div class="gallery-item" data-category="pixel" onclick="openLightbox('images/image8.jpg')">
-                <img src="images/image8.jpg" alt="Pixel Aliens">
-            </div>
-
-        </div>
+    <section aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Gallery</h2>
+      <div class="gallery">
+        <figure class="gallery-item"><div class="thumb thumb-1" role="img" aria-label="Abstract gradient artwork 1"></div><figcaption>Artwork 1</figcaption></figure>
+        <figure class="gallery-item"><div class="thumb thumb-2" role="img" aria-label="Abstract gradient artwork 2"></div><figcaption>Artwork 2</figcaption></figure>
+        <figure class="gallery-item"><div class="thumb thumb-3" role="img" aria-label="Abstract gradient artwork 3"></div><figcaption>Artwork 3</figcaption></figure>
+        <figure class="gallery-item"><div class="thumb thumb-4" role="img" aria-label="Abstract gradient artwork 4"></div><figcaption>Artwork 4</figcaption></figure>
+        <figure class="gallery-item"><div class="thumb thumb-5" role="img" aria-label="Abstract gradient artwork 5"></div><figcaption>Artwork 5</figcaption></figure>
+        <figure class="gallery-item"><div class="thumb thumb-6" role="img" aria-label="Abstract gradient artwork 6"></div><figcaption>Artwork 6</figcaption></figure>
+      </div>
     </section>
+  </main>
 
-    <!-- 3. LIGHTBOX MODAL -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <span class="close-btn">&times;</span>
-        <img class="lightbox-content" id="lightbox-img" src="" alt="Enlarged Photo" onclick="event.stopPropagation()">
-    </div>
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Class Website</p>
+  </footer>
 
-    <!-- 4. FOOTER -->
-    <footer>
-        <p>&copy; 2024 Class Website. Built with HTML, CSS & JS.</p>
-    </footer>
-
-    <!-- 5. JAVASCRIPT -->
-    <script>
-        // --- LIGHTBOX LOGIC ---
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        function openLightbox(imageSrc) {
-            lightboxImg.src = imageSrc;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Stop page scrolling
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto'; // Restore page scrolling
-        }
-
-        // Close lightbox on Escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape' && lightbox.classList.contains('active')) {
-                closeLightbox();
-            }
-        });
-
-        // --- FILTER BUTTON LOGIC ---
-        function filterGallery(category, btnElement) {
-            // 1. Update button styles
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-
-            // 2. Filter the images
-            const items = document.querySelectorAll('.gallery-item');
-            items.forEach(item => {
-                if (category === 'all' || item.getAttribute('data-category') === category) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
-            });
-        }
-    </script>
-
+  <script src="exercises.js" defer></script>
 </body>
 </html>
