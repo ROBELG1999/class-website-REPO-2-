@@ -1,4 +1,19 @@
+'use strict';
+
 document.addEventListener('DOMContentLoaded', () => {
+
+    /* ==========================================
+       HELPERS
+       ========================================== */
+    // localStorage can throw (private mode, blocked cookies), so never call it bare.
+    const storage = {
+        get(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        },
+        set(key, value) {
+            try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+        }
+    };
 
     /* ==========================================
        0. LIGHT / DARK MODE TOGGLE
@@ -6,34 +21,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggleBtn = document.getElementById('theme-toggle');
     const htmlElement = document.documentElement;
 
-    // Check for saved theme preference or default to dark
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    
-    // Apply the saved theme on page load
+    let savedTheme = storage.get('theme');
+    if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = 'dark';
+
     htmlElement.setAttribute('data-theme', savedTheme);
     updateThemeButton(savedTheme);
 
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = htmlElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
+            const newTheme = htmlElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
             htmlElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme); // Save preference
-            
+            storage.set('theme', newTheme);
             updateThemeButton(newTheme);
         });
     }
 
+    // The label stays constant ("Light mode"); aria-pressed carries the state.
     function updateThemeButton(theme) {
         if (!themeToggleBtn) return;
-        if (theme === 'light') {
-            themeToggleBtn.textContent = '🌙'; 
-            themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
-        } else {
-            themeToggleBtn.textContent = '☀️'; 
-            themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
+
+        let icon = themeToggleBtn.querySelector('[aria-hidden="true"]');
+        if (!icon) {
+            icon = document.createElement('span');
+            icon.setAttribute('aria-hidden', 'true');
+            themeToggleBtn.textContent = '';
+            themeToggleBtn.appendChild(icon);
         }
+
+        icon.textContent = theme === 'light' ? '🌙' : '☀️';
+        themeToggleBtn.setAttribute('aria-label', 'Light mode');
+        themeToggleBtn.setAttribute('aria-pressed', String(theme === 'light'));
     }
 
     /* ==========================================
@@ -43,9 +60,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const primaryNav = document.querySelector('#primary-navigation');
 
     if (navToggle && primaryNav) {
+        const setNav = (open) => {
+            primaryNav.classList.toggle('nav-active', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+        };
+
         navToggle.addEventListener('click', () => {
-            const isActive = primaryNav.classList.toggle('nav-active');
-            navToggle.setAttribute('aria-expanded', isActive);
+            setNav(!primaryNav.classList.contains('nav-active'));
+        });
+
+        // Escape closes the menu and returns focus to the toggle
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && primaryNav.classList.contains('nav-active')) {
+                setNav(false);
+                navToggle.focus();
+            }
+        });
+
+        // Close after choosing a link
+        primaryNav.addEventListener('click', (e) => {
+            if (e.target.closest('a')) setNav(false);
+        });
+
+        // Reset state when resizing up to the desktop layout
+        window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+            if (e.matches) setNav(false);
         });
     }
 
@@ -57,12 +96,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (manifestoBtn && manifestoText) {
         manifestoBtn.addEventListener('click', () => {
-            manifestoText.textContent = "We are the archivists of the forgotten. The city speaks in spray paint and broken glass. Document everything. Trust no one.";
-            manifestoText.style.color = "var(--accent-color)";
-            manifestoBtn.textContent = "MANIFESTO DECRYPTED";
-            manifestoBtn.disabled = true;
-            manifestoBtn.style.opacity = "0.5";
-            manifestoBtn.style.cursor = "not-allowed";
+            manifestoText.textContent = 'We are the archivists of the forgotten. The city speaks in spray paint and broken glass. Document everything. Trust no one.';
+            manifestoText.style.color = 'var(--accent-color)';
+            manifestoBtn.textContent = 'MANIFESTO DECRYPTED';
+            manifestoBtn.disabled = true; // styled by .primary-btn:disabled
+
+            // A disabled button drops keyboard focus, so move it somewhere sensible
+            manifestoText.setAttribute('tabindex', '-1');
+            manifestoText.focus();
         });
     }
 
@@ -74,31 +115,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const logList = document.getElementById('log-list');
 
     if (addLogBtn && logInput && logList) {
-        function addLogItem() {
+        const addLogItem = () => {
             const text = logInput.value.trim();
-            if (text === '') return;
+            if (text === '') {
+                logInput.focus();
+                return;
+            }
 
             const li = document.createElement('li');
-            li.textContent = text;
+            const label = document.createElement('span');
+            label.textContent = text; // textContent keeps user input as plain text
 
             const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
             deleteBtn.textContent = 'X';
             deleteBtn.className = 'delete-btn';
             deleteBtn.setAttribute('aria-label', `Remove ${text}`);
 
             deleteBtn.addEventListener('click', () => {
-                logList.removeChild(li);
+                li.remove();
+                logInput.focus(); // the removed button had focus; don't leave it on <body>
             });
 
-            li.appendChild(deleteBtn);
+            li.append(label, deleteBtn);
             logList.appendChild(li);
 
             logInput.value = '';
             logInput.focus();
-        }
+        };
 
         addLogBtn.addEventListener('click', addLogItem);
-        logInput.addEventListener('keypress', (e) => {
+        // keypress is deprecated; keydown is the supported event
+        logInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 addLogItem();
@@ -107,49 +155,123 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       4. FORM VALIDATION (Contact Page)
+       4. JAVASCRIPT IMAGE GALLERY (Projects Page)
+       ========================================== */
+    const galleryGrid = document.getElementById('gallery-grid');
+
+    if (galleryGrid) {
+        const projectImages = [
+            { src: 'images/berserk.jpg', alt: 'Hyper-detailed dark fantasy manga drawing', title: 'Ink & Armor', category: 'Dark Fantasy' },
+            { src: 'images/triptych.jpg', alt: 'Surreal manga illustration featuring three faces', title: 'The Triptych', category: 'Surrealism' },
+            { src: 'images/eyes-mural.jpg', alt: 'Large realistic mural of two eyes painted on a city wall', title: 'The Observer', category: 'Mural' },
+            { src: 'images/space-invader.jpg', alt: 'Yellow pixelated space invader mosaic', title: 'Invader', category: 'Mosaic' },
+            { src: 'images/dice-devil.jpg', alt: 'Graffiti of a cartoon devil holding dice', title: 'Roll the Dice', category: 'Graffiti' },
+            { src: 'images/roman-chariot.jpg', alt: 'Mural of a Roman soldier driving a chariot', title: 'Centurion', category: 'Mural' },
+            { src: 'images/stencil-girl.jpg', alt: 'Black stencil of a person holding an umbrella', title: 'Spray Queen', category: 'Stencil' },
+            { src: 'images/pixel-aliens.jpg', alt: 'Pixelated mosaic art of an alien', title: 'Close Encounters', category: 'Mosaic' },
+            { src: 'images/demon-door.jpg', alt: 'Black and white graffiti of a grinning demon', title: "Demon's Door", category: 'Street Art' }
+        ];
+
+        // Local fallback image: no network request, so it can't fail like an external placeholder host
+        const FALLBACK_SRC = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="250">' +
+            '<rect width="100%" height="100%" fill="#ff003c"/>' +
+            '<text x="50%" y="50%" fill="#ffffff" font-family="sans-serif" font-size="18" ' +
+            'text-anchor="middle" dominant-baseline="middle">IMAGE NOT FOUND</text></svg>'
+        );
+
+        const fragment = document.createDocumentFragment();
+
+        projectImages.forEach(image => {
+            const card = document.createElement('article');
+            card.className = 'project-card';
+
+            const img = document.createElement('img');
+            img.src = image.src;
+            img.alt = image.alt;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            // Replaces the inline onerror attribute (which breaks under a strict CSP)
+            img.addEventListener('error', () => {
+                img.src = FALLBACK_SRC;
+                img.style.objectFit = 'contain';
+            }, { once: true });
+
+            const title = document.createElement('h2');
+            title.textContent = image.title;
+
+            const category = document.createElement('p');
+            category.textContent = image.category;
+
+            card.append(img, title, category);
+            fragment.appendChild(card);
+        });
+
+        galleryGrid.replaceChildren(fragment);
+    }
+
+    /* ==========================================
+       5. FORM VALIDATION (Contact Page)
        ========================================== */
     const form = document.getElementById('contact-form');
-    
+
     if (form) {
+        const MIN_MESSAGE_LENGTH = 10;
         const nameInput = document.getElementById('name');
         const emailInput = document.getElementById('email');
         const messageInput = document.getElementById('message');
         const successMsg = document.getElementById('success-msg');
         const charCounter = document.getElementById('char-counter');
 
+        // Use our own messages instead of the browser's native validation bubbles
+        form.noValidate = true;
+
+        // Make the success message announce itself to screen readers
+        if (successMsg) successMsg.setAttribute('role', 'status');
+
+        const getErrorSpan = (input) => document.getElementById(`${input.id}-error`);
+
         function showError(input, message) {
-            const errorSpan = document.getElementById(`${input.id}-error`);
-            errorSpan.textContent = message;
+            const errorSpan = getErrorSpan(input);
+            if (errorSpan) {
+                errorSpan.textContent = message;
+                input.setAttribute('aria-describedby', errorSpan.id);
+            }
+            input.setAttribute('aria-invalid', 'true');
             input.classList.add('bad-input');
         }
 
         function clearError(input) {
-            const errorSpan = document.getElementById(`${input.id}-error`);
-            errorSpan.textContent = '';
+            const errorSpan = getErrorSpan(input);
+            if (errorSpan) errorSpan.textContent = '';
+            input.removeAttribute('aria-invalid');
             input.classList.remove('bad-input', 'good-input');
         }
 
         messageInput.addEventListener('input', () => {
             const length = messageInput.value.length;
-            charCounter.textContent = `${length} characters (min. 10)`;
 
-            if (length > 0 && length < 10) {
+            // Clear FIRST, then apply live feedback (previously the clear ran last and erased it)
+            clearError(messageInput);
+            if (successMsg) successMsg.textContent = '';
+
+            charCounter.textContent = `${length} characters (min. ${MIN_MESSAGE_LENGTH})`;
+
+            if (length === 0) {
+                charCounter.style.color = '';
+            } else if (length < MIN_MESSAGE_LENGTH) {
                 messageInput.classList.add('bad-input');
                 charCounter.style.color = 'var(--error-red)';
-            } else if (length >= 10) {
+            } else {
                 messageInput.classList.add('good-input');
-                charCounter.style.color = '#00ff66';
+                charCounter.style.color = 'var(--success-green)';
             }
-            
-            clearError(messageInput);
-            successMsg.textContent = '';
         });
 
         [nameInput, emailInput].forEach(input => {
             input.addEventListener('input', () => {
                 clearError(input);
-                successMsg.textContent = '';
+                if (successMsg) successMsg.textContent = '';
             });
         });
 
@@ -157,13 +279,10 @@ document.addEventListener('DOMContentLoaded', () => {
             event.preventDefault();
             let isValid = true;
 
+            [nameInput, emailInput, messageInput].forEach(clearError);
+
             if (nameInput.value.trim() === '') {
                 showError(nameInput, 'Name is required.');
-                isValid = false;
-            }
-
-            if (messageInput.value.trim().length < 10) {
-                showError(messageInput, 'Message must be at least 10 characters.');
                 isValid = false;
             }
 
@@ -178,45 +297,75 @@ document.addEventListener('DOMContentLoaded', () => {
                 isValid = false;
             }
 
+            if (messageInput.value.trim().length < MIN_MESSAGE_LENGTH) {
+                showError(messageInput, `Message must be at least ${MIN_MESSAGE_LENGTH} characters.`);
+                isValid = false;
+            }
+
             if (isValid) {
-                successMsg.textContent = 'Transmission successful. Signal received.';
                 form.reset();
-                charCounter.textContent = '0 characters (min. 10)';
-                charCounter.style.color = '#888';
-                clearError(messageInput);
+                [nameInput, emailInput, messageInput].forEach(clearError);
+                charCounter.textContent = `0 characters (min. ${MIN_MESSAGE_LENGTH})`;
+                charCounter.style.color = '';
+                if (successMsg) successMsg.textContent = 'Transmission successful. Signal received.';
             } else {
-                const firstInvalid = form.querySelector('.bad-input');
+                // Focus the first invalid field in page order
+                const firstInvalid = form.querySelector('[aria-invalid="true"]');
                 if (firstInvalid) firstInvalid.focus();
             }
         });
     }
 
     /* ==========================================
-       5. API FETCH (Contact Page)
+       6. API FETCH (Contact Page)
        ========================================== */
     const quoteDisplay = document.getElementById('quote-display');
     const newQuoteBtn = document.getElementById('new-quote-btn');
 
     if (quoteDisplay && newQuoteBtn) {
-        const fetchQuote = () => {
-            quoteDisplay.textContent = "Connecting to the network...";
-            quoteDisplay.style.color = "var(--text-main)";
-            
-            fetch('https://dummyjson.com/quotes/random')
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! Status: ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    quoteDisplay.innerHTML = `"${data.quote}"<br><br>— ${data.author}`;
-                })
-                .catch(error => {
-                    console.error('Fetch error:', error);
-                    quoteDisplay.textContent = "Error: Signal lost. The server is unreachable.";
-                    quoteDisplay.style.color = "var(--error-red)";
-                });
+        quoteDisplay.setAttribute('aria-live', 'polite');
+
+        const fetchQuote = async () => {
+            if (newQuoteBtn.disabled) return; // ignore clicks while a request is running
+
+            newQuoteBtn.disabled = true;
+            quoteDisplay.textContent = 'Connecting to the network...';
+            quoteDisplay.style.color = 'var(--text-main)';
+
+            // Give up after 8 seconds instead of hanging forever
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+            try {
+                const response = await fetch('https://dummyjson.com/quotes/random', { signal: controller.signal });
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                if (typeof data.quote !== 'string' || typeof data.author !== 'string') {
+                    throw new Error('Unexpected response format');
+                }
+
+                // Build with text nodes, not innerHTML, so third-party data can't inject markup.
+                // A single wrapper keeps the flex container from splitting the text into columns.
+                const wrapper = document.createElement('div');
+                wrapper.append(
+                    document.createTextNode(`"${data.quote}"`),
+                    document.createElement('br'),
+                    document.createElement('br'),
+                    document.createTextNode(`— ${data.author}`)
+                );
+                quoteDisplay.replaceChildren(wrapper);
+                quoteDisplay.style.color = '';
+            } catch (error) {
+                console.error('Fetch error:', error);
+                quoteDisplay.textContent = 'Error: Signal lost. The server is unreachable.';
+                quoteDisplay.style.color = 'var(--error-red)';
+            } finally {
+                clearTimeout(timeoutId);
+                newQuoteBtn.disabled = false;
+            }
         };
 
         fetchQuote();
