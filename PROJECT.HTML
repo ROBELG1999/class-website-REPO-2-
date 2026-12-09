@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View the STREET & INK gallery archive.">
+    <title>STREET & INK | Projects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SHARED ACCESSIBLE HEADER -->
+    <header>
+        <div class="logo"><a href="index.html" aria-label="Street and Ink Home">STREET & INK</a></div>
+        
+        <div class="header-controls">
+            <button id="theme-toggle" aria-label="Switch to light mode">☀️</button>
+            <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <nav id="primary-navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="about.html">About/Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <section id="gallery-header">
+            <h1>THE ARCHIVE</h1>
+            <p>A collection of street art, graffiti, and dark fantasy illustrations.</p>
+        </section>
+
+        <!-- DYNAMIC LIST REQUIREMENT -->
+        <section id="street-log-section">
+            <h2>MY STREET LOG</h2>
+            <p>Keep track of the tags and locations you want to hunt next.</p>
+            <div class="log-input-group">
+                <input type="text" id="log-input" placeholder="Enter a location or tag..." aria-label="Enter a location or tag">
+                <button id="add-log-btn" class="primary-btn">ADD</button>
+            </div>
+            <ul id="log-list" aria-live="polite">
+                <!-- JS will inject list items here -->
+            </ul>
+        </section>
+
+        <!-- PROJECT GALLERY -->
+        <section id="gallery-grid">
+            <article class="project-card">
+                <img src="images/placeholder1.jpg" alt="Gritty graffiti tags painted on an urban alley wall">
+                <h2>Urban Texture</h2>
+                <p>Graffiti and tags documented in the city.</p>
+            </article>
+
+            <article class="project-card">
+                <img src="images/placeholder2.jpg" alt="High contrast dark fantasy manga illustration">
+                <h2>Dark Fantasy</h2>
+                <p>High-contrast ink and cross-hatching artwork.</p>
+            </article>
+            
+            <article class="project-card">
+                <img src="images/placeholder3.jpg" alt="Pixelated space invader mosaic street art">
+                <h2>Pixel Mosaics</h2>
+                <p>Hidden street art installed on buildings.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2024 STREET & INK. All rights reserved.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
