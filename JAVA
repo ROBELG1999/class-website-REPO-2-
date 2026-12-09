@@ -1,196 +1,226 @@
-/* ==========================================
-   1. DATA FOR THE IMAGE GALLERY
-   ========================================== */
-// ⚠️ MAKE SURE THESE FILE NAMES MATCH YOUR IMAGES FOLDER EXACTLY ⚠️
-const galleryImages = [
-    { src: 'images/berserk.jpg', category: 'Dark Fantasy', title: 'Ink & Armor', classes: 'item-hero' },
-    { src: 'images/triptych.jpg', category: 'Surrealism', title: 'The Triptych', classes: 'item-wide' },
-    { src: 'images/eyes-mural.jpg', category: 'Mural', title: 'The Observer', classes: 'item-wide' },
-    { src: 'images/space-invader.jpg', category: 'Mosaic', title: 'Invader', classes: '' },
-    { src: 'images/dice-devil.jpg', category: 'Graffiti', title: 'Roll the Dice', classes: '' },
-    { src: 'images/graffiti-wall.jpg', category: 'Tags', title: 'Urban Texture', classes: 'item-wide' },
-    { src: 'images/stencil-girl.jpg', category: 'Stencil', title: 'Spray Queen', classes: 'item-tall' },
-    { src: 'images/sunglasses-face.jpg', category: 'Street Art', title: 'Too Cool', classes: 'item-tall' },
-    { src: 'images/pixel-aliens.jpg', category: 'Mosaic', title: 'Close Encounters', classes: '' },
-    { src: 'images/roman-chariot.jpg', category: 'Mural', title: 'Centurion', classes: 'item-wide' },
-    { src: 'images/music-note.jpg', category: 'Stencil', title: 'Dripping Note', classes: 'item-tall' },
-    { src: 'images/suk-shutter.jpg', category: 'Tagging', title: 'SUK', classes: 'item-tall' },
-    { src: 'images/white-face.jpg', category: 'Character', title: 'The Creeper', classes: 'item-tall' },
-    { src: 'images/demon-door.jpg', category: 'Street Art', title: "Demon's Door", classes: 'item-wide' }
-];
+document.addEventListener('DOMContentLoaded', () => {
 
-// Images used for the rotating Home page background
-const backgroundImages = [
-    'images/berserk.jpg',
-    'images/eyes-mural.jpg', 
-    'images/demon-door.jpg',
-    'images/suk-shutter.jpg',
-    'images/roman-chariot.jpg'
-];
+    /* ==========================================
+       0. LIGHT / DARK MODE TOGGLE
+       ========================================== */
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
 
-/* ==========================================
-   2. PAGE TEMPLATES
-   ========================================== */
-const pages = {
-    home: `
-        <section class="hero" id="dynamic-hero">
-            <div class="hero-content">
-                <h1>URBAN<br>DECAY</h1>
-                <p>Exploring the gritty intersection of street culture and raw art. A rotating canvas of the city's underbelly.</p>
-            </div>
-        </section>
-        <div style="padding: 5rem 5%; text-align: center; min-height: 50vh;">
-            <h2>WELCOME TO THE UNDERGROUND</h2>
-            <p style="color: #888; margin-bottom: 2rem;">Use the navigation above to explore the archive, my hobbies, or read about me.</p>
-            <a href="#archive" style="display: inline-block; padding: 1rem 2rem; border: 2px solid var(--accent-color); color: var(--accent-color); font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">Enter Archive</a>
-        </div>
-    `,
-    archive: `
-        <section id="archive" class="gallery-container">
-            <div class="section-title">
-                <h2>THE ARCHIVE</h2>
-            </div>
-            <div class="grid" id="gallery-grid"></div>
-        </section>
-    `,
-    hobbies: `
-        <section id="hobbies" class="hobbies-container">
-            <div class="section-title">
-                <h2>THE OBSESSIONS</h2>
-            </div>
-            <p style="color: #888; margin-top: -1rem; margin-bottom: 2rem;">The fuel behind the chaos.</p>
-
-            <div class="hobbies-grid">
-                <div class="hobby-card" data-number="1">
-                    <h3>STREET HUNTING</h3>
-                    <p>I love graffiti and hunting for the good shit. Whether it's a massive, intricate mural, a hidden pixel mosaic, or a raw, dripping tag in a dark alley—I'm always looking for the next piece of urban decay to document.</p>
-                </div>
-                <div class="hobby-card" data-number="2">
-                    <h3>SONIC VIOLENCE</h3>
-                    <p>My soundtrack is loud and heavy. I thrive on <strong>Heavy Metal, Black Metal, Old School Hip-Hop, Rap, Electronic/EDM/Rave, and Grunge.</strong> The heavier the distortion and the harder the beat, the better. It’s the noise that keeps the creative engine running.</p>
-                </div>
-                <div class="hobby-card" data-number="3">
-                    <h3>DIGITAL OVERLOAD</h3>
-                    <p>I love all tech and videogames. From building PCs to exploring vast digital worlds, I am a total tech junkie. Whether it's analyzing the latest hardware or getting lost in a brutal, atmospheric game, I am always plugged in.</p>
-                </div>
-            </div>
-        </section>
-    `,
-    about: `
-        <main class="about-container">
-            <div class="about-header">
-                <h1>THE ARCHITECT</h1>
-            </div>
-            <div class="about-content">
-                <p>Welcome to <strong>STREET & INK</strong>. I'm Robel—an independent digital archivist, street hunter, and total tech junkie.</p>
-                <p>This project was born out of a desire to document the visual noise of the city. Whether it's a massive mural, a hidden pixel mosaic, or a raw, dripping tag in a dark alley—I am always hunting for the good shit. The streets are a constantly changing gallery, and I built this site to preserve those fleeting moments before the city paints over them.</p>
-                <p>My creative engine runs on heavy distortion and chaotic energy. My soundtrack consists entirely of <strong>Heavy Metal, Black Metal, Old School Hip-Hop, Rap, Electronic/EDM/Rave, and Grunge</strong>. The heavier the beat, the better.</p>
-                <p>When I'm not out exploring abandoned buildings, you can find me deep in the world of dark fantasy manga (like <em>Berserk</em>), analyzing high-contrast ink work, building PCs, or getting lost in atmospheric video games.</p>
-                <p>I love all tech and videogames. This isn't just a portfolio; it's a manifesto of the underground.</p>
-                <p style="margin-bottom: 0; text-align: right; font-family: var(--font-display); color: var(--text-main); font-size: 1.5rem;">— ROBEL</p>
-            </div>
-        </main>
-    `
-};
-
-/* ==========================================
-   3. ROUTING & PAGE LOADING
-   ========================================== */
-const appContainer = document.getElementById('app-container');
-const topBtn = document.getElementById('back-to-top');
-let backgroundInterval;
-
-function loadPage() {
-    let hash = window.location.hash.replace('#', '') || 'home';
-    if (!pages[hash]) hash = 'home';
+    // Check for saved theme preference or default to dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
     
-    appContainer.innerHTML = pages[hash];
+    // Apply the saved theme on page load
+    htmlElement.setAttribute('data-theme', savedTheme);
+    updateThemeButton(savedTheme);
 
-    document.querySelectorAll('nav a').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${hash}`) {
-            link.classList.add('active');
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme); // Save preference
+            
+            updateThemeButton(newTheme);
+        });
+    }
+
+    function updateThemeButton(theme) {
+        if (!themeToggleBtn) return;
+        if (theme === 'light') {
+            themeToggleBtn.textContent = '🌙'; 
+            themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
+        } else {
+            themeToggleBtn.textContent = '☀️'; 
+            themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
         }
-    });
-
-    clearInterval(backgroundInterval);
-    topBtn.classList.remove('show');
-    window.scrollTo(0, 0);
-
-    if (hash === 'home') {
-        startBackgroundRotation();
-    } else if (hash === 'archive') {
-        buildGallery();
     }
-}
 
-/* ==========================================
-   4. PAGE SPECIFIC FUNCTIONS
-   ========================================== */
-function buildGallery() {
-    const galleryGrid = document.getElementById('gallery-grid');
-    if (!galleryGrid) return; 
+    /* ==========================================
+       1. MOBILE NAV TOGGLE
+       ========================================== */
+    const navToggle = document.querySelector('.nav-toggle');
+    const primaryNav = document.querySelector('#primary-navigation');
+
+    if (navToggle && primaryNav) {
+        navToggle.addEventListener('click', () => {
+            const isActive = primaryNav.classList.toggle('nav-active');
+            navToggle.setAttribute('aria-expanded', isActive);
+        });
+    }
+
+    /* ==========================================
+       2. BUTTON CHANGES CONTENT (Home Page)
+       ========================================== */
+    const manifestoBtn = document.getElementById('manifesto-btn');
+    const manifestoText = document.getElementById('manifesto-text');
+
+    if (manifestoBtn && manifestoText) {
+        manifestoBtn.addEventListener('click', () => {
+            manifestoText.textContent = "We are the archivists of the forgotten. The city speaks in spray paint and broken glass. Document everything. Trust no one.";
+            manifestoText.style.color = "var(--accent-color)";
+            manifestoBtn.textContent = "MANIFESTO DECRYPTED";
+            manifestoBtn.disabled = true;
+            manifestoBtn.style.opacity = "0.5";
+            manifestoBtn.style.cursor = "not-allowed";
+        });
+    }
+
+    /* ==========================================
+       3. DYNAMIC LIST (Projects Page)
+       ========================================== */
+    const addLogBtn = document.getElementById('add-log-btn');
+    const logInput = document.getElementById('log-input');
+    const logList = document.getElementById('log-list');
+
+    if (addLogBtn && logInput && logList) {
+        function addLogItem() {
+            const text = logInput.value.trim();
+            if (text === '') return;
+
+            const li = document.createElement('li');
+            li.textContent = text;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'X';
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.setAttribute('aria-label', `Remove ${text}`);
+
+            deleteBtn.addEventListener('click', () => {
+                logList.removeChild(li);
+            });
+
+            li.appendChild(deleteBtn);
+            logList.appendChild(li);
+
+            logInput.value = '';
+            logInput.focus();
+        }
+
+        addLogBtn.addEventListener('click', addLogItem);
+        logInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addLogItem();
+            }
+        });
+    }
+
+    /* ==========================================
+       4. FORM VALIDATION (Contact Page)
+       ========================================== */
+    const form = document.getElementById('contact-form');
     
-    let galleryHTML = '';
-    galleryImages.forEach(image => {
-        galleryHTML += `
-            <div class="grid-item ${image.classes}">
-                <img src="${image.src}" alt="${image.title}" loading="lazy">
-                <div class="overlay">
-                    <span>${image.category}</span>
-                    <h3>${image.title}</h3>
-                </div>
-            </div>
-        `;
-    });
-    galleryGrid.innerHTML = galleryHTML;
+    if (form) {
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const successMsg = document.getElementById('success-msg');
+        const charCounter = document.getElementById('char-counter');
 
-    const galleryContainer = document.querySelector('.gallery-container');
-    if (galleryContainer) {
-        galleryContainer.addEventListener('scroll', handleScroll);
+        function showError(input, message) {
+            const errorSpan = document.getElementById(`${input.id}-error`);
+            errorSpan.textContent = message;
+            input.classList.add('bad-input');
+        }
+
+        function clearError(input) {
+            const errorSpan = document.getElementById(`${input.id}-error`);
+            errorSpan.textContent = '';
+            input.classList.remove('bad-input', 'good-input');
+        }
+
+        messageInput.addEventListener('input', () => {
+            const length = messageInput.value.length;
+            charCounter.textContent = `${length} characters (min. 10)`;
+
+            if (length > 0 && length < 10) {
+                messageInput.classList.add('bad-input');
+                charCounter.style.color = 'var(--error-red)';
+            } else if (length >= 10) {
+                messageInput.classList.add('good-input');
+                charCounter.style.color = '#00ff66';
+            }
+            
+            clearError(messageInput);
+            successMsg.textContent = '';
+        });
+
+        [nameInput, emailInput].forEach(input => {
+            input.addEventListener('input', () => {
+                clearError(input);
+                successMsg.textContent = '';
+            });
+        });
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            let isValid = true;
+
+            if (nameInput.value.trim() === '') {
+                showError(nameInput, 'Name is required.');
+                isValid = false;
+            }
+
+            if (messageInput.value.trim().length < 10) {
+                showError(messageInput, 'Message must be at least 10 characters.');
+                isValid = false;
+            }
+
+            const emailValue = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (emailValue === '') {
+                showError(emailInput, 'Email is required.');
+                isValid = false;
+            } else if (!emailRegex.test(emailValue)) {
+                showError(emailInput, 'Please enter a valid email address.');
+                isValid = false;
+            }
+
+            if (isValid) {
+                successMsg.textContent = 'Transmission successful. Signal received.';
+                form.reset();
+                charCounter.textContent = '0 characters (min. 10)';
+                charCounter.style.color = '#888';
+                clearError(messageInput);
+            } else {
+                const firstInvalid = form.querySelector('.bad-input');
+                if (firstInvalid) firstInvalid.focus();
+            }
+        });
     }
-}
 
-function startBackgroundRotation() {
-    const heroSection = document.getElementById('dynamic-hero');
-    if (!heroSection) return; 
-    let currentImageIndex = 0;
-    
-    function changeBackground() {
-        heroSection.style.backgroundImage = `url('${backgroundImages[currentImageIndex]}')`;
-        currentImageIndex = (currentImageIndex + 1) % backgroundImages.length;
+    /* ==========================================
+       5. API FETCH (Contact Page)
+       ========================================== */
+    const quoteDisplay = document.getElementById('quote-display');
+    const newQuoteBtn = document.getElementById('new-quote-btn');
+
+    if (quoteDisplay && newQuoteBtn) {
+        const fetchQuote = () => {
+            quoteDisplay.textContent = "Connecting to the network...";
+            quoteDisplay.style.color = "var(--text-main)";
+            
+            fetch('https://dummyjson.com/quotes/random')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    quoteDisplay.innerHTML = `"${data.quote}"<br><br>— ${data.author}`;
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    quoteDisplay.textContent = "Error: Signal lost. The server is unreachable.";
+                    quoteDisplay.style.color = "var(--error-red)";
+                });
+        };
+
+        fetchQuote();
+        newQuoteBtn.addEventListener('click', fetchQuote);
     }
-    changeBackground(); 
-    backgroundInterval = setInterval(changeBackground, 4000); 
-}
 
-/* ==========================================
-   5. BACK TO TOP BUTTON LOGIC
-   ========================================== */
-function handleScroll() {
-    let windowScroll = window.scrollY;
-    const galleryContainer = document.querySelector('.gallery-container');
-    let galleryScroll = galleryContainer ? galleryContainer.scrollTop : 0;
-
-    if (windowScroll > 300 || galleryScroll > 300) {
-        topBtn.classList.add('show');
-    } else {
-        topBtn.classList.remove('show');
-    }
-}
-
-window.addEventListener('scroll', handleScroll);
-
-topBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    const galleryContainer = document.querySelector('.gallery-container');
-    if (galleryContainer) {
-        galleryContainer.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 });
-
-/* ==========================================
-   6. INITIALIZATION
-   ========================================== */
-window.addEventListener('hashchange', loadPage);
-window.addEventListener('DOMContentLoaded', loadPage);
