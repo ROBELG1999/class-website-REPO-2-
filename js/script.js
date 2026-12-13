@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (isValid) {
                 resetForm();
-                if (successMsg) successMsg.textContent = 'Transmission successful. Signal received.';
+                if (successMsg) successMsg.textContent = 'Message checked. This form is a demo and does not send yet.';
             } else {
                 // Focus the first invalid field in page order
                 const firstInvalid = form.querySelector('[aria-invalid="true"]');
@@ -323,7 +323,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       8. QUOTE FROM THE API (Contact Page)
+       8. FOOTER YEAR
+       ========================================== */
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    /* ==========================================
+       9. QUOTE FROM THE API (Contact Page)
        ========================================== */
     const quoteDisplay = document.getElementById('quote-display');
     const newQuoteBtn = document.getElementById('new-quote-btn');

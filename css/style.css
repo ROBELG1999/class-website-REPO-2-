@@ -218,6 +218,7 @@ input.bad-input, textarea.bad-input { border-color: var(--error-red) !important;
 input.good-input, textarea.good-input { border-color: var(--success-green) !important; }
 .error-msg { color: var(--error-red); font-size: 0.85rem; margin-top: var(--space-1); min-height: 18px; font-weight: 600; }
 #char-counter { display: block; font-size: 0.85rem; margin-top: var(--space-1); color: var(--text-main); }
+.form-note { font-size: 0.95rem; border-left: 3px solid var(--accent-color); padding-left: var(--space-2); }
 .success-msg { color: var(--success-green); font-weight: 600; margin-top: var(--space-2); }
 
 #quote-display { font-family: monospace; font-size: 1.1rem; color: var(--input-text); background-color: var(--input-bg); padding: 1.5rem; border-left: 2px solid var(--accent-color); margin-top: 1rem; min-height: 100px; display: flex; align-items: center; }
