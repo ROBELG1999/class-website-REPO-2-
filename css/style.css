@@ -173,6 +173,7 @@ main { min-height: 80vh; }
 img.quote-avatar { display: block; object-fit: cover; background: var(--card-bg); }
 img.quote-avatar--cover { width: 64px; height: 64px; border-radius: 4px; }
 .quote-credit { margin: var(--space-1) 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-main); }
+.cover-credit { margin: var(--space-4) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--dot-color); font-size: 0.8rem; line-height: 1.5; color: var(--text-main); }
 .quote-credit a { color: inherit; }
 body.page-voices #voices-section { border-top: 0; padding-top: var(--space-4); }
 .quote-group-heading { margin-top: var(--space-4); font-size: 1.3rem; }
