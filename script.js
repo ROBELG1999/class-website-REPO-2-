@@ -307,7 +307,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       7. QUOTE FROM THE API (Contact Page)
+       7. SHOW / HIDE COVERS (Gallery Page 2)
+       ========================================== */
+    const coversBtn = document.getElementById('covers-btn');
+    const coversGrid = document.getElementById('covers-grid');
+
+    if (coversBtn && coversGrid) {
+        const setCovers = (show) => {
+            coversGrid.hidden = !show;
+            coversBtn.setAttribute('aria-expanded', String(show));
+            coversBtn.textContent = show ? 'HIDE COVERS' : 'SHOW COVERS';
+        };
+
+        coversBtn.addEventListener('click', () => setCovers(coversGrid.hidden));
+    }
+
+    /* ==========================================
+       8. QUOTE FROM THE API (Contact Page)
        ========================================== */
     const quoteDisplay = document.getElementById('quote-display');
     const newQuoteBtn = document.getElementById('new-quote-btn');
