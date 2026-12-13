@@ -16,45 +16,32 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /* ==========================================
-       0. LIGHT / DARK MODE TOGGLE
+       1. LIGHT / DARK MODE TOGGLE
        ========================================== */
     const themeToggleBtn = document.getElementById('theme-toggle');
     const htmlElement = document.documentElement;
 
-    let savedTheme = storage.get('theme');
-    if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = 'dark';
+    const applyTheme = (theme) => {
+        htmlElement.setAttribute('data-theme', theme);
 
-    htmlElement.setAttribute('data-theme', savedTheme);
-    updateThemeButton(savedTheme);
+        if (!themeToggleBtn) return;
+        const isLight = theme === 'light';
+        themeToggleBtn.textContent = isLight ? '🌙' : '☀️';
+        themeToggleBtn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    };
+
+    applyTheme(storage.get('theme') === 'light' ? 'light' : 'dark');
 
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
-            const newTheme = htmlElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            htmlElement.setAttribute('data-theme', newTheme);
-            storage.set('theme', newTheme);
-            updateThemeButton(newTheme);
+            const nextTheme = htmlElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            storage.set('theme', nextTheme);
+            applyTheme(nextTheme);
         });
     }
 
-    // The label stays constant ("Light mode"); aria-pressed carries the state.
-    function updateThemeButton(theme) {
-        if (!themeToggleBtn) return;
-
-        let icon = themeToggleBtn.querySelector('[aria-hidden="true"]');
-        if (!icon) {
-            icon = document.createElement('span');
-            icon.setAttribute('aria-hidden', 'true');
-            themeToggleBtn.textContent = '';
-            themeToggleBtn.appendChild(icon);
-        }
-
-        icon.textContent = theme === 'light' ? '🌙' : '☀️';
-        themeToggleBtn.setAttribute('aria-label', 'Light mode');
-        themeToggleBtn.setAttribute('aria-pressed', String(theme === 'light'));
-    }
-
     /* ==========================================
-       1. MOBILE NAV TOGGLE
+       2. MOBILE NAV TOGGLE
        ========================================== */
     const navToggle = document.querySelector('.nav-toggle');
     const primaryNav = document.querySelector('#primary-navigation');
@@ -89,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       2. BUTTON CHANGES CONTENT (Home Page)
+       3. MANIFESTO BUTTON (Home Page)
        ========================================== */
     const manifestoBtn = document.getElementById('manifesto-btn');
     const manifestoText = document.getElementById('manifesto-text');
@@ -108,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       3. DYNAMIC LIST (Projects Page)
+       4. STREET LOG LIST (Projects Page)
        ========================================== */
     const addLogBtn = document.getElementById('add-log-btn');
     const logInput = document.getElementById('log-input');
@@ -155,21 +142,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       4. JAVASCRIPT IMAGE GALLERY (Projects Page)
+       5. IMAGE GALLERY (Projects Page)
        ========================================== */
     const galleryGrid = document.getElementById('gallery-grid');
 
     if (galleryGrid) {
         const projectImages = [
-            { src: 'images/berserk.jpg', alt: 'Hyper-detailed dark fantasy manga drawing', title: 'Ink & Armor', category: 'Dark Fantasy' },
-            { src: 'images/triptych.jpg', alt: 'Surreal manga illustration featuring three faces', title: 'The Triptych', category: 'Surrealism' },
-            { src: 'images/eyes-mural.jpg', alt: 'Large realistic mural of two eyes painted on a city wall', title: 'The Observer', category: 'Mural' },
-            { src: 'images/space-invader.jpg', alt: 'Yellow pixelated space invader mosaic', title: 'Invader', category: 'Mosaic' },
-            { src: 'images/dice-devil.jpg', alt: 'Graffiti of a cartoon devil holding dice', title: 'Roll the Dice', category: 'Graffiti' },
-            { src: 'images/roman-chariot.jpg', alt: 'Mural of a Roman soldier driving a chariot', title: 'Centurion', category: 'Mural' },
-            { src: 'images/stencil-girl.jpg', alt: 'Black stencil of a person holding an umbrella', title: 'Spray Queen', category: 'Stencil' },
-            { src: 'images/pixel-aliens.jpg', alt: 'Pixelated mosaic art of an alien', title: 'Close Encounters', category: 'Mosaic' },
-            { src: 'images/demon-door.jpg', alt: 'Black and white graffiti of a grinning demon', title: "Demon's Door", category: 'Street Art' }
+            { src: 'images/graffiti-01.jpg', alt: 'Blue and white graffiti lettering painted on a railway freight wagon', title: 'Freight Line', category: 'Train Art' },
+            { src: 'images/graffiti-02.jpg', alt: 'Tags and a painted face on a white utility box with a barred window', title: 'Utility Box', category: 'Tagging' },
+            { src: 'images/graffiti-05.jpg', alt: 'Painted horse and carriage mural on a large door in a stone wall', title: 'Carriage Door', category: 'Mural' },
+            { src: 'images/graffiti-06.jpg', alt: 'Two small pixel mosaics of aliens, one pink and one green, on a cream wall', title: 'Double Invasion', category: 'Mosaic' },
+            { src: 'images/graffiti-07.jpg', alt: 'Black and white tag of a face with sunglasses and a cigarette above brick stairs', title: 'Shades', category: 'Stencil' },
+            { src: 'images/graffiti-08.jpg', alt: 'Black paint figure with wings sprayed on a pale wooden door', title: 'Winged Mark', category: 'Stencil' },
+            { src: 'images/graffiti-09.jpg', alt: 'Long wall of colourful throw-up letters with cars parked below', title: 'Throw-Ups', category: 'Wall Art' },
+            { src: 'images/graffiti-10.jpg', alt: 'Purple and pink lettering with a cartoon devil holding dice on a yellow wall', title: 'Roll the Dice', category: 'Graffiti' },
+            { src: 'images/graffiti-11.jpg', alt: 'Yellow pixel mosaic of a space invader on a building corner', title: 'Invader', category: 'Mosaic' },
+            { src: 'images/photo-04.jpg', alt: 'Wall with dark lettering, a devil figure and many tags beside a tree', title: 'Devil Wall', category: 'Street Art' },
+            { src: 'images/photo-05.jpg', alt: 'Mural of two large eyes painted on a city wall above layers of tags', title: 'The Observer', category: 'Mural' },
+            { src: 'images/ptsd.jpg', alt: 'Black and white horror manga collage of three faces', title: 'Nightmare Panels', category: 'Dark Fantasy' },
+            { src: 'images/berserk.jpg', alt: 'Black and white dark fantasy manga close-up of an armoured warrior', title: 'Ink & Armor', category: 'Dark Fantasy' }
         ];
 
         // Local fallback image: no network request, so it can't fail like an external placeholder host
@@ -211,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       5. FORM VALIDATION (Contact Page)
+       6. FORM VALIDATION (Contact Page)
        ========================================== */
     const form = document.getElementById('contact-form');
 
@@ -231,12 +222,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const getErrorSpan = (input) => document.getElementById(`${input.id}-error`);
 
+        const updateCounter = (length) => {
+            if (!charCounter) return;
+            charCounter.textContent = `${length} characters (min. ${MIN_MESSAGE_LENGTH})`;
+            charCounter.style.color = length === 0 ? ''
+                : length < MIN_MESSAGE_LENGTH ? 'var(--error-red)'
+                : 'var(--success-green)';
+        };
+
+        const resetForm = () => {
+            form.reset();
+            [nameInput, emailInput, messageInput].forEach(clearError);
+            updateCounter(0);
+        };
+
         function showError(input, message) {
             const errorSpan = getErrorSpan(input);
-            if (errorSpan) {
-                errorSpan.textContent = message;
-                input.setAttribute('aria-describedby', errorSpan.id);
-            }
+            if (errorSpan) errorSpan.textContent = message;
             input.setAttribute('aria-invalid', 'true');
             input.classList.add('bad-input');
         }
@@ -249,22 +251,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         messageInput.addEventListener('input', () => {
-            const length = messageInput.value.length;
-
-            // Clear FIRST, then apply live feedback (previously the clear ran last and erased it)
             clearError(messageInput);
             if (successMsg) successMsg.textContent = '';
 
-            charCounter.textContent = `${length} characters (min. ${MIN_MESSAGE_LENGTH})`;
-
-            if (length === 0) {
-                charCounter.style.color = '';
-            } else if (length < MIN_MESSAGE_LENGTH) {
-                messageInput.classList.add('bad-input');
-                charCounter.style.color = 'var(--error-red)';
-            } else {
-                messageInput.classList.add('good-input');
-                charCounter.style.color = 'var(--success-green)';
+            const length = messageInput.value.length;
+            updateCounter(length);
+            if (length > 0) {
+                messageInput.classList.add(length < MIN_MESSAGE_LENGTH ? 'bad-input' : 'good-input');
             }
         });
 
@@ -303,10 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (isValid) {
-                form.reset();
-                [nameInput, emailInput, messageInput].forEach(clearError);
-                charCounter.textContent = `0 characters (min. ${MIN_MESSAGE_LENGTH})`;
-                charCounter.style.color = '';
+                resetForm();
                 if (successMsg) successMsg.textContent = 'Transmission successful. Signal received.';
             } else {
                 // Focus the first invalid field in page order
@@ -317,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       6. API FETCH (Contact Page)
+       7. QUOTE FROM THE API (Contact Page)
        ========================================== */
     const quoteDisplay = document.getElementById('quote-display');
     const newQuoteBtn = document.getElementById('new-quote-btn');

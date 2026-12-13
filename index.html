@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="STREET & INK - Urban Portfolio">
+    <title>STREET & INK | Home</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- SHARED ACCESSIBLE HEADER -->
+    <header>
+        <div class="logo"><a href="index.html" aria-label="Street and Ink Home">STREET & INK</a></div>
+
+        <div class="header-controls">
+            <!-- Theme Toggle Button -->
+            <button id="theme-toggle" aria-label="Switch to light mode">☀️</button>
+            <!-- Hamburger Button (Mobile Only) -->
+            <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <nav id="primary-navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="about.html">About/Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+        <section id="hero">
+            <h1>URBAN DECAY</h1>
+            <p>Exploring the gritty intersection of street culture and raw art. A rotating canvas of the city's underbelly.</p>
+        </section>
+
+        <section id="intro">
+            <h2>Welcome to the Underground</h2>
+            <!-- DOM INTERACTION REQUIREMENT -->
+            <p id="manifesto-text">This is a placeholder for introductory content. Click below to decrypt the real message.</p>
+            <button id="manifesto-btn" class="primary-btn primary-btn--inline">DECRYPT MANIFESTO</button>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2024 STREET &amp; INK. All rights reserved.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

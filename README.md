@@ -1,28 +1,42 @@
-# STREET & INK 🏙️🩸
+# STREET & INK
 
-A dark-mode, Single Page Application (SPA) portfolio showcasing the gritty intersection of urban street culture, graffiti, and dark fantasy art. 
+A street art portfolio: graffiti photos, stencils, mosaics and dark fantasy ink work.
+The site is plain HTML, CSS and JavaScript. There is no build step and no dependencies.
 
-## 🚀 Features
-*   **Single Page Application (SPA):** Built with vanilla JavaScript, the site navigates between Home, Archive, Hobbies, and About without ever reloading the browser.
-*   **Dynamic Hero Background:** The home page features a JavaScript-powered background that cycles through urban photography every 4 seconds with a smooth CSS fade.
-*   **Scrollable Gallery:** The Archive is a custom-scrollable container that keeps the navigation header fixed while you explore the art. Includes a custom red/black scrollbar.
-*   **Back to Top Button:** A sleek, floating button appears after scrolling to instantly shoot you back to the top of the page.
-*   **Custom Typography:** Uses the 'Eater' font for a dripping, horror/grunge aesthetic, paired with 'Inter' for clean readability.
+## Pages
 
-## 🛠️ Technologies Used
-*   HTML5
-*   CSS3 (Grid, Flexbox, CSS Variables, Animations, Custom Scrollbars)
-*   Vanilla JavaScript (DOM Manipulation, Hash Routing, Timers)
-*   Google Fonts
+| File | Content |
+|---|---|
+| `index.html` | Home page with the "Decrypt Manifesto" button |
+| `projects.html` | My Street Log list and the photo gallery |
+| `about.html` | About text, contact form and a random quote from a public API |
 
-## 📂 How to Run Locally
-1. Clone this repository.
-2. Ensure all images are placed inside an `images` folder in the root directory.
-3. Open `index.html` in your favorite web browser.
+## Files
 
-## 👤 The Architect (About Me)
-I am an independent digital archivist, tech junkie, and street hunter. I built this site to document the visual noise of the city—the graffiti, stencils, and hidden mosaics that most people walk past. When I'm not out hunting for tags, I'm analyzing dark fantasy manga, building PCs, or listening to Heavy Metal, Black Metal, and Old School Hip-Hop.
+- `style.css` — all styles, plus the dark and light colour sets.
+- `script.js` — theme switch, mobile menu, street log, gallery, form checks and the quote request.
+- `images/` — the 18 photos the site uses.
+- `images/IMAGES/` — older cover images that the site does not use.
+- `favicon.svg` — browser tab icon.
 
-## 🌐 Live Site
-You can view the live version of this project hosted via GitHub Pages here: 
-`https://ROBELG1999.github.io/class-website-REPO-2-/`
+## Features
+
+- Dark and light theme. The choice is saved in the browser.
+- Mobile menu with keyboard support (Escape closes it).
+- Skip link and visible focus rings for keyboard users.
+- Contact form that checks the name, the email and the message length.
+- Random quote loaded from `dummyjson.com`.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```
+python3 -m http.server 3000
+```
+
+Then open <http://localhost:3000>.
+
+## Live site
+
+<https://ROBELG1999.github.io/class-website-REPO-2-/>

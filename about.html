@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About the STREET & INK archive and how to get in touch.">
+    <title>STREET & INK | About/Contact</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- SHARED ACCESSIBLE HEADER -->
+    <header>
+        <div class="logo"><a href="index.html" aria-label="Street and Ink Home">STREET &amp; INK</a></div>
+
+        <div class="header-controls">
+            <button id="theme-toggle" aria-label="Switch to light mode">☀️</button>
+            <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <nav id="primary-navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="about.html" aria-current="page">About/Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+        <div class="about-page-main">
+            <section id="about-me" aria-labelledby="about-heading">
+                <h1 id="about-heading">THE ARCHITECT</h1>
+                <p>I am an independent digital archivist, tech junkie, and street hunter. I built this site to document the visual noise of the city: the graffiti, stencils, and hidden mosaics that most people walk past.</p>
+                <p>When I am not out hunting for tags, I am analyzing dark fantasy manga, building PCs, or digging through record crates.</p>
+
+                <h2>Field Notes</h2>
+                <ul>
+                    <li><strong>Streets:</strong> tags, stencils, mosaics and murals.</li>
+                    <li><strong>Ink:</strong> dark fantasy and horror manga.</li>
+                    <li><strong>Noise:</strong> heavy metal, black metal and old school hip-hop.</li>
+                </ul>
+            </section>
+
+            <section id="contact-section" aria-labelledby="contact-heading">
+                <h2 id="contact-heading">TRANSMIT</h2>
+                <p>Found a wall worth shooting? Send the location.</p>
+
+                <form id="contact-form" novalidate>
+                    <fieldset>
+                        <legend>Send a Signal</legend>
+
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+                            <span class="error-msg" id="name-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+                            <span class="error-msg" id="email-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" aria-describedby="message-error char-counter"></textarea>
+                            <span class="error-msg" id="message-error"></span>
+                            <span id="char-counter">0 characters (min. 10)</span>
+                        </div>
+
+                        <button type="submit" class="primary-btn">SEND TRANSMISSION</button>
+                        <p id="success-msg" class="success-msg"></p>
+                    </fieldset>
+                </form>
+            </section>
+        </div>
+
+        <section id="api-section" aria-labelledby="api-heading">
+            <h2 id="api-heading">VOICE OF THE STREET</h2>
+            <p>A random quote, pulled live from a public API.</p>
+            <button id="new-quote-btn" class="primary-btn">NEW QUOTE</button>
+            <div id="quote-display">Connecting to the network...</div>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2024 STREET &amp; INK. All rights reserved.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

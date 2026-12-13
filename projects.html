@@ -5,14 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="View the STREET & INK gallery archive.">
     <title>STREET & INK | Projects</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- SHARED ACCESSIBLE HEADER -->
     <header>
-        <div class="logo"><a href="index.html" aria-label="Street and Ink Home">STREET & INK</a></div>
-        
+        <div class="logo"><a href="index.html" aria-label="Street and Ink Home">STREET &amp; INK</a></div>
+
         <div class="header-controls">
             <button id="theme-toggle" aria-label="Switch to light mode">☀️</button>
             <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
@@ -30,10 +33,11 @@
     </header>
 
     <!-- MAIN CONTENT -->
-    <main>
+    <main id="main-content">
         <section id="gallery-header">
             <h1>THE ARCHIVE</h1>
             <p>A collection of street art, graffiti, and dark fantasy illustrations.</p>
+            <noscript><p>The gallery needs JavaScript. Turn it on to see the archive.</p></noscript>
         </section>
 
         <!-- DYNAMIC LIST REQUIREMENT -->
@@ -49,29 +53,11 @@
             </ul>
         </section>
 
-        <!-- PROJECT GALLERY -->
-        <section id="gallery-grid">
-            <article class="project-card">
-                <img src="images/placeholder1.jpg" alt="Gritty graffiti tags painted on an urban alley wall">
-                <h2>Urban Texture</h2>
-                <p>Graffiti and tags documented in the city.</p>
-            </article>
-
-            <article class="project-card">
-                <img src="images/placeholder2.jpg" alt="High contrast dark fantasy manga illustration">
-                <h2>Dark Fantasy</h2>
-                <p>High-contrast ink and cross-hatching artwork.</p>
-            </article>
-            
-            <article class="project-card">
-                <img src="images/placeholder3.jpg" alt="Pixelated space invader mosaic street art">
-                <h2>Pixel Mosaics</h2>
-                <p>Hidden street art installed on buildings.</p>
-            </article>
-        </section>
+        <!-- PROJECT GALLERY: the cards are built from the list in script.js -->
+        <section id="gallery-grid" aria-label="Art gallery"></section>
     </main>
 
-    <footer><p>&copy; 2024 STREET & INK. All rights reserved.</p></footer>
+    <footer><p>&copy; 2024 STREET &amp; INK. All rights reserved.</p></footer>
     <script src="script.js"></script>
 </body>
 </html>
