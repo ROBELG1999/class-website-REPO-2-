@@ -169,6 +169,9 @@ main { min-height: 80vh; }
 .quote-list blockquote { height: 100%; background-color: var(--card-bg); border: 1px solid var(--dot-color); border-left: 5px solid var(--accent-color); padding: var(--space-3); }
 .quote-list blockquote p { margin-bottom: var(--space-2); font-size: 1.05rem; }
 .quote-list .quote-source { margin: 0; font-size: 0.9rem; }
+.quote-avatar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: var(--space-2); border: 2px solid var(--accent-color); border-radius: 50%; color: var(--accent-color); font-family: var(--font-display); font-size: 1rem; letter-spacing: 1px; }
+.quote-group-heading { margin-top: var(--space-4); font-size: 1.3rem; }
+.quote-group-heading + .quote-list { margin-top: var(--space-2); }
 
 /* Covers on the second gallery page: hidden until the button is pressed */
 .gallery-grid[hidden] { display: none; }
