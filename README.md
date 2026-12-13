@@ -14,8 +14,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 
 ## Files
 
-- `style.css` — all styles, plus the dark and light colour sets.
-- `script.js` — theme switch, mobile menu, street log, gallery, form checks and the quote request.
+- `css/style.css` — all styles, plus the dark and light colour sets.
+- `js/script.js` — theme switch, mobile menu, street log, gallery, form checks and the quote request.
 - `images/` — the 18 photos the site uses.
 - `images/covers/` — 14 music and game covers, shown with the button on `gallery-2.html`.
 - `favicon.svg` — browser tab icon.
