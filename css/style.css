@@ -169,15 +169,26 @@ main { min-height: 80vh; }
 .quote-list blockquote { height: 100%; background-color: var(--card-bg); border: 1px solid var(--dot-color); border-left: 5px solid var(--accent-color); padding: var(--space-3); }
 .quote-list blockquote p { margin-bottom: var(--space-2); font-size: 1.05rem; }
 .quote-list .quote-source { margin: 0; font-size: 0.9rem; }
+.quote-source a { text-decoration: underline; text-underline-offset: 2px; }
+.quote-source a:hover, .quote-source a:focus-visible { color: var(--accent-color); }
 .quote-avatar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: var(--space-2); border: 2px solid var(--accent-color); border-radius: 50%; color: var(--accent-color); font-family: var(--font-display); font-size: 1rem; letter-spacing: 1px; }
 img.quote-avatar { display: block; object-fit: cover; background: var(--card-bg); }
 img.quote-avatar--cover { width: 64px; height: 64px; border-radius: 4px; }
 .quote-credit { margin: var(--space-1) 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-main); }
+.quote-video { margin: var(--space-4) 0 0; max-width: 720px; }
+.quote-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 1px solid var(--dot-color); background-color: #000000; }
+.quote-video figcaption { margin-top: var(--space-1); font-size: 0.8rem; line-height: 1.5; color: var(--text-main); }
 .cover-credit { margin: var(--space-4) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--dot-color); font-size: 0.8rem; line-height: 1.5; color: var(--text-main); }
 .quote-credit a { color: inherit; }
 body.page-voices #voices-section { border-top: 0; padding-top: var(--space-4); }
-.quote-group-heading { margin-top: var(--space-4); font-size: 1.3rem; }
+.quote-group-heading { margin-top: var(--space-4); font-size: 1.3rem; scroll-margin-top: 6rem; }
+.quote-group-heading:focus { outline: 2px solid var(--accent-color); outline-offset: 4px; }
 .quote-group-heading + .quote-list { margin-top: var(--space-2); }
+.quote-jump { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 var(--space-2); }
+.quote-jump-label { font-size: 0.9rem; color: var(--text-main); }
+.quote-jump ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); list-style: none; margin: 0; padding: 0; }
+.quote-jump a { display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid var(--dot-color); font-size: 0.9rem; color: var(--text-main); }
+.quote-jump a:hover, .quote-jump a:focus-visible { border-color: var(--accent-color); color: var(--accent-color); }
 
 /* Covers on the second gallery page: hidden until the button is pressed */
 .gallery-grid[hidden] { display: none; }
@@ -255,6 +266,9 @@ footer { text-align: center; padding: var(--space-4); border-top: 2px solid var(
 /* Narrow screens: less padding and a smaller quote text keep the box compact */
 @media (max-width: 480px) {
     #quote-display { padding: 1rem; font-size: 1rem; }
+    .quote-jump { margin: var(--space-2) 0; gap: 0.4rem; }
+    .quote-jump-label { font-size: 0.85rem; }
+    .quote-jump a { padding: 0.25rem 0.5rem; font-size: 0.8rem; }
 }
 
 @media (min-width: 768px) {
