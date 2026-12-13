@@ -19,8 +19,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 - `js/script.js` — theme switch, mobile menu, street log, gallery, form checks and the random quote list.
 - `images/` — the 18 photos the site uses.
 - `images/covers/` — 14 music and game covers, shown with the button on `gallery-2.html`.
-- `images/covers/thumbs/` — small square crops of three game covers, used as badges on `voices.html`.
-- `images/people/` — small square photos of four quote speakers, from Wikimedia Commons.
+- `images/badges/` — the 44 px square badges on `voices.html`. One naming rule: `person-<name>.jpg` for photos of speakers (from Wikimedia Commons) and `cover-<game>.jpg` for crops of game covers. The anime quotes use a CSS title tile with the work name, so no cover art is copied.
 - `favicon.svg` — browser tab icon.
 
 ## Features

@@ -171,7 +171,8 @@ main { min-height: 80vh; }
 .quote-list .quote-source { margin: 0; font-size: 0.9rem; }
 .quote-avatar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: var(--space-2); border: 2px solid var(--accent-color); border-radius: 50%; color: var(--accent-color); font-family: var(--font-display); font-size: 1rem; letter-spacing: 1px; }
 img.quote-avatar { display: block; object-fit: cover; background: var(--card-bg); }
-img.quote-avatar--cover { border-radius: 4px; }
+img.quote-avatar--cover { width: 64px; height: 64px; border-radius: 4px; }
+.quote-avatar--title { border-radius: 4px; padding: 2px; font-family: var(--font-body); font-size: 0.5rem; font-weight: 600; line-height: 1.15; letter-spacing: 0.2px; text-align: center; text-transform: uppercase; color: var(--text-main); overflow-wrap: break-word; }
 .quote-credit { margin: var(--space-1) 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-main); }
 .quote-credit a { color: inherit; }
 body.page-voices #voices-section { border-top: 0; padding-top: var(--space-4); }
