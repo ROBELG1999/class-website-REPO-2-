@@ -17,7 +17,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 
 - `css/style.css` — all styles, plus the dark and light colour sets.
 - `js/script.js` — theme switch, mobile menu, street log, gallery, form checks and the random quote list.
-- `images/` — the 18 photos the site uses.
+- `images/` — the 18 photos the site uses. Each photo is saved with a long edge of 1100 px and JPEG quality 80, so a page stays light on a phone. Save new photos the same way.
 - `images/covers/` — 14 music and game covers, shown with the button on `gallery-2.html`.
 - `images/share-card.jpg` — the 1200×630 picture that WhatsApp, Discord and other apps show when a link is pasted. Keep the same file name and size, or the preview breaks.
 - `images/badges/` — the square badges on `voices.html`. One naming rule: `person-<name>.jpg` for photos of speakers (from Wikimedia Commons) and `cover-<work>.jpg` for crops of game and anime covers. The cover art belongs to the publishers and is used here for study only.
