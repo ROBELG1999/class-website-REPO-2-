@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     /* ==========================================
-       9. QUOTE FROM THE API (Contact Page)
+       9. RANDOM QUOTE (fixed list, no network)
        ========================================== */
     const quoteDisplay = document.getElementById('quote-display');
     const newQuoteBtn = document.getElementById('new-quote-btn');
@@ -337,51 +337,45 @@ document.addEventListener('DOMContentLoaded', () => {
     if (quoteDisplay && newQuoteBtn) {
         quoteDisplay.setAttribute('aria-live', 'polite');
 
-        const fetchQuote = async () => {
-            if (newQuoteBtn.disabled) return; // ignore clicks while a request is running
+        // Safe quotes, all checked against published sources.
+        // To change what the button shows, edit this list only.
+        const quotes = [
+            { text: 'Graffiti is one of the few tools you have if you have almost nothing.', author: 'Banksy' },
+            { text: 'Art is nothing if you don\'t reach every segment of the people.', author: 'Keith Haring' },
+            { text: 'Every single line means something.', author: 'Jean-Michel Basquiat' },
+            { text: 'Even if we painstakingly piece together something lost, it doesn\'t mean things will ever go back to how they were.', author: 'Guts, Berserk' },
+            { text: 'The law doesn\'t protect people. People protect the law.', author: 'Akane Tsunemori, Psycho-Pass' },
+            { text: 'What\'s the difference between a king and his horse? There\'s only one answer. Instinct!', author: 'Hollow Ichigo, Bleach' },
+            { text: 'That\'s this miraculous thing about music. Film can do it too, art can do it, but music does it great.', author: 'Chris Cornell' },
+            { text: 'The hardest part of ending is starting again.', author: 'Chester Bennington' }
+        ];
 
-            newQuoteBtn.disabled = true;
-            quoteDisplay.textContent = 'Connecting to the network...';
-            quoteDisplay.style.color = 'var(--text-main)';
+        let lastIndex = -1;
 
-            // Give up after 8 seconds instead of hanging forever
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 8000);
-
-            try {
-                const response = await fetch('https://dummyjson.com/quotes/random', { signal: controller.signal });
-                if (!response.ok) {
-                    throw new Error(`HTTP error! Status: ${response.status}`);
-                }
-
-                const data = await response.json();
-                if (typeof data.quote !== 'string' || typeof data.author !== 'string') {
-                    throw new Error('Unexpected response format');
-                }
-
-                // Build with text nodes, not innerHTML, so third-party data can't inject markup.
-                // A single wrapper keeps the flex container from splitting the text into columns.
-                const wrapper = document.createElement('div');
-                wrapper.append(
-                    document.createTextNode(`"${data.quote}"`),
-                    document.createElement('br'),
-                    document.createElement('br'),
-                    document.createTextNode(`— ${data.author}`)
-                );
-                quoteDisplay.replaceChildren(wrapper);
-                quoteDisplay.style.color = '';
-            } catch (error) {
-                console.error('Fetch error:', error);
-                quoteDisplay.textContent = 'Error: Signal lost. The server is unreachable.';
-                quoteDisplay.style.color = 'var(--error-red)';
-            } finally {
-                clearTimeout(timeoutId);
-                newQuoteBtn.disabled = false;
+        const showQuote = () => {
+            // Pick a random quote, but never the same one twice in a row.
+            let index = Math.floor(Math.random() * quotes.length);
+            if (quotes.length > 1 && index === lastIndex) {
+                index = (index + 1) % quotes.length;
             }
+            lastIndex = index;
+
+            const quote = quotes[index];
+
+            // Build with text nodes, not innerHTML.
+            // A single wrapper keeps the flex container from splitting the text into columns.
+            const wrapper = document.createElement('div');
+            wrapper.append(
+                document.createTextNode(`"${quote.text}"`),
+                document.createElement('br'),
+                document.createElement('br'),
+                document.createTextNode(`— ${quote.author}`)
+            );
+            quoteDisplay.replaceChildren(wrapper);
         };
 
-        fetchQuote();
-        newQuoteBtn.addEventListener('click', fetchQuote);
+        showQuote();
+        newQuoteBtn.addEventListener('click', showQuote);
     }
 
 });

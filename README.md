@@ -10,12 +10,13 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 | `index.html` | Home page with the "Decrypt Manifesto" button |
 | `projects.html` | My Street Log list and the photo gallery (page 1) |
 | `gallery-2.html` | The rest of the photos (page 2) |
-| `about.html` | About text, quotes from artists, manga, anime, games and musicians, contact form and a random quote from a public API |
+| `voices.html` | Quotes from artists, manga, anime, games and musicians, plus a random quote from a fixed list |
+| `about.html` | About text and the contact form |
 
 ## Files
 
 - `css/style.css` — all styles, plus the dark and light colour sets.
-- `js/script.js` — theme switch, mobile menu, street log, gallery, form checks and the quote request.
+- `js/script.js` — theme switch, mobile menu, street log, gallery, form checks and the random quote list.
 - `images/` — the 18 photos the site uses.
 - `images/covers/` — 14 music and game covers, shown with the button on `gallery-2.html`.
 - `favicon.svg` — browser tab icon.
@@ -26,7 +27,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 - Mobile menu with keyboard support (Escape closes it).
 - Skip link and visible focus rings for keyboard users.
 - Contact form that checks the name, the email and the message length.
-- Random quote loaded from `dummyjson.com`.
+- Random quote from a fixed list in `js/script.js`. There is no network request, so the text is always safe.
 
 ## Run locally
 

@@ -170,6 +170,10 @@ main { min-height: 80vh; }
 .quote-list blockquote p { margin-bottom: var(--space-2); font-size: 1.05rem; }
 .quote-list .quote-source { margin: 0; font-size: 0.9rem; }
 .quote-avatar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: var(--space-2); border: 2px solid var(--accent-color); border-radius: 50%; color: var(--accent-color); font-family: var(--font-display); font-size: 1rem; letter-spacing: 1px; }
+img.quote-avatar { display: block; object-fit: cover; padding: 0; background: var(--card-bg); }
+.quote-credit { margin: var(--space-1) 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-main); }
+.quote-credit a { color: inherit; }
+body.page-voices #voices-section { border-top: 0; padding-top: var(--space-4); }
 .quote-group-heading { margin-top: var(--space-4); font-size: 1.3rem; }
 .quote-group-heading + .quote-list { margin-top: var(--space-2); }
 
