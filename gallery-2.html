@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="More street art photos from the STREET & INK archive.">
+    <title>STREET & INK | More Images</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- SHARED ACCESSIBLE HEADER -->
+    <header>
+        <div class="logo"><a href="index.html" aria-label="Street and Ink Home">STREET &amp; INK</a></div>
+
+        <div class="header-controls">
+            <button id="theme-toggle" aria-label="Switch to light mode">☀️</button>
+            <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <nav id="primary-navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="about.html">About/Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+        <section id="gallery-header">
+            <h1>MORE IMAGES</h1>
+            <p>The rest of the archive: walls, utility boxes and the odd painted line.</p>
+        </section>
+
+        <section class="gallery-grid" aria-label="More street art">
+            <article class="project-card">
+                <img src="images/graffiti-03.jpg" alt="Long graffiti-covered wall behind a grass field and trees" loading="lazy">
+                <h2>Field Wall</h2>
+                <p>Wall Art</p>
+            </article>
+
+            <article class="project-card">
+                <img src="images/graffiti-04.jpg" alt="The same graffiti wall in low sunlight, with long shadows on the grass" loading="lazy">
+                <h2>Long Shadows</h2>
+                <p>Wall Art</p>
+            </article>
+
+            <article class="project-card">
+                <img src="images/photo-01.jpg" alt="Pale concrete wall with a black painted swoop and a sprayed letter M, beside a path" loading="lazy">
+                <h2>Painted Line</h2>
+                <p>Street Art</p>
+            </article>
+
+            <article class="project-card">
+                <img src="images/photo-02.jpg" alt="Red and white tag painted on a green electrical box on the pavement" loading="lazy">
+                <h2>Box Tag</h2>
+                <p>Tagging</p>
+            </article>
+
+            <article class="project-card">
+                <img src="images/photo-03.jpg" alt="Grey utility box covered with tags and a cartoon face, beside fallen leaves" loading="lazy">
+                <h2>Cartoon Box</h2>
+                <p>Tagging</p>
+            </article>
+        </section>
+
+        <nav class="gallery-pager" aria-label="Gallery pages">
+            <a href="projects.html">&larr; Back to the archive</a>
+            <span>Page 2 of 2</span>
+        </nav>
+    </main>
+
+    <footer><p>&copy; 2024 STREET &amp; INK. All rights reserved.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
