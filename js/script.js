@@ -147,20 +147,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const galleryGrid = document.getElementById('gallery-grid');
 
     if (galleryGrid) {
+        // width and height are the real photo sizes: they hold the card open before the photo loads
         const projectImages = [
-            { src: 'images/graffiti-01.jpg', alt: 'Blue and white graffiti lettering painted on a railway freight wagon', title: 'Freight Line', category: 'Train Art' },
-            { src: 'images/graffiti-02.jpg', alt: 'Tags and a painted face on a white utility box with a barred window', title: 'Utility Box', category: 'Tagging' },
-            { src: 'images/graffiti-05.jpg', alt: 'Painted horse and carriage mural on a large door in a stone wall', title: 'Carriage Door', category: 'Mural' },
-            { src: 'images/graffiti-06.jpg', alt: 'Two small pixel mosaics of aliens, one pink and one green, on a cream wall', title: 'Double Invasion', category: 'Mosaic' },
-            { src: 'images/graffiti-07.jpg', alt: 'Black and white tag of a face with sunglasses and a cigarette above brick stairs', title: 'Shades', category: 'Stencil' },
-            { src: 'images/graffiti-08.jpg', alt: 'Black paint figure with wings sprayed on a pale wooden door', title: 'Winged Mark', category: 'Stencil' },
-            { src: 'images/graffiti-09.jpg', alt: 'Long wall of colourful throw-up letters with cars parked below', title: 'Throw-Ups', category: 'Wall Art' },
-            { src: 'images/graffiti-10.jpg', alt: 'Purple and pink lettering with a cartoon devil holding dice on a yellow wall', title: 'Roll the Dice', category: 'Graffiti' },
-            { src: 'images/graffiti-11.jpg', alt: 'Yellow pixel mosaic of a space invader on a building corner', title: 'Invader', category: 'Mosaic' },
-            { src: 'images/photo-04.jpg', alt: 'Wall with dark lettering, a devil figure and many tags beside a tree', title: 'Devil Wall', category: 'Street Art' },
-            { src: 'images/photo-05.jpg', alt: 'Mural of two large eyes painted on a city wall above layers of tags', title: 'The Observer', category: 'Mural' },
-            { src: 'images/ptsd.jpg', alt: 'Black and white horror manga collage of three faces', title: 'Nightmare Panels', category: 'Dark Fantasy' },
-            { src: 'images/berserk.jpg', alt: 'Black and white dark fantasy manga close-up of an armoured warrior', title: 'Ink & Armor', category: 'Dark Fantasy' }
+            { src: 'images/graffiti-01.jpg', width: 1100, height: 514, alt: 'Blue and white graffiti lettering painted on a railway freight wagon', title: 'Freight Line', category: 'Train Art' },
+            { src: 'images/graffiti-02.jpg', width: 1100, height: 514, alt: 'Tags and a painted face on a white utility box with a barred window', title: 'Utility Box', category: 'Tagging' },
+            { src: 'images/graffiti-05.jpg', width: 1100, height: 514, alt: 'Painted horse and carriage mural on a large door in a stone wall', title: 'Carriage Door', category: 'Mural' },
+            { src: 'images/graffiti-06.jpg', width: 514, height: 1100, alt: 'Two small pixel mosaics of aliens, one pink and one green, on a cream wall', title: 'Double Invasion', category: 'Mosaic' },
+            { src: 'images/graffiti-07.jpg', width: 514, height: 1100, alt: 'Black and white tag of a face with sunglasses and a cigarette above brick stairs', title: 'Shades', category: 'Stencil' },
+            { src: 'images/graffiti-08.jpg', width: 514, height: 1100, alt: 'Black paint figure with wings sprayed on a pale wooden door', title: 'Winged Mark', category: 'Stencil' },
+            { src: 'images/graffiti-09.jpg', width: 1100, height: 514, alt: 'Long wall of colourful throw-up letters with cars parked below', title: 'Throw-Ups', category: 'Wall Art' },
+            { src: 'images/graffiti-10.jpg', width: 1100, height: 514, alt: 'Purple and pink lettering with a cartoon devil holding dice on a yellow wall', title: 'Roll the Dice', category: 'Graffiti' },
+            { src: 'images/graffiti-11.jpg', width: 1100, height: 514, alt: 'Yellow pixel mosaic of a space invader on a building corner', title: 'Invader', category: 'Mosaic' },
+            { src: 'images/photo-04.jpg', width: 1100, height: 514, alt: 'Wall with dark lettering, a devil figure and many tags beside a tree', title: 'Devil Wall', category: 'Street Art' },
+            { src: 'images/photo-05.jpg', width: 1100, height: 514, alt: 'Mural of two large eyes painted on a city wall above layers of tags', title: 'The Observer', category: 'Mural' },
+            { src: 'images/ptsd.jpg', width: 1100, height: 563, alt: 'Black and white horror manga collage of three faces', title: 'Nightmare Panels', category: 'Dark Fantasy' },
+            { src: 'images/berserk.jpg', width: 1100, height: 794, alt: 'Black and white dark fantasy manga close-up of an armoured warrior', title: 'Ink & Armor', category: 'Dark Fantasy' }
         ];
 
         // Local fallback image: no network request, so it can't fail like an external placeholder host
@@ -180,6 +181,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const img = document.createElement('img');
             img.src = image.src;
             img.alt = image.alt;
+            img.width = image.width;
+            img.height = image.height;
             img.loading = 'lazy';
             img.decoding = 'async';
             // Replaces the inline onerror attribute (which breaks under a strict CSP)
