@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     /* ==========================================
-       9. RANDOM QUOTE (fixed list, no network)
+       9. RANDOM QUOTE (reads the cards on this page)
        ========================================== */
     const quoteDisplay = document.getElementById('quote-display');
     const newQuoteBtn = document.getElementById('new-quote-btn');
@@ -337,45 +337,86 @@ document.addEventListener('DOMContentLoaded', () => {
     if (quoteDisplay && newQuoteBtn) {
         quoteDisplay.setAttribute('aria-live', 'polite');
 
-        // Safe quotes, all checked against published sources.
-        // To change what the button shows, edit this list only.
-        const quotes = [
-            { text: 'Graffiti is one of the few tools you have if you have almost nothing.', author: 'Banksy' },
-            { text: 'Art is nothing if you don\'t reach every segment of the people.', author: 'Keith Haring' },
-            { text: 'Every single line means something.', author: 'Jean-Michel Basquiat' },
-            { text: 'Even if we painstakingly piece together something lost, it doesn\'t mean things will ever go back to how they were.', author: 'Guts, Berserk' },
-            { text: 'The law doesn\'t protect people. People protect the law.', author: 'Akane Tsunemori, Psycho-Pass' },
-            { text: 'What\'s the difference between a king and his horse? There\'s only one answer. Instinct!', author: 'Hollow Ichigo, Bleach' },
-            { text: 'That\'s this miraculous thing about music. Film can do it too, art can do it, but music does it great.', author: 'Chris Cornell' },
-            { text: 'The hardest part of ending is starting again.', author: 'Chester Bennington' }
-        ];
+        // Read the quote cards that are already on the page, so the button
+        // can never drift from the list above. There is no second copy of the data.
+        const quotes = [...document.querySelectorAll('.quote-list blockquote')]
+            .map(card => {
+                const textEl = card.querySelector('p:not(.quote-source):not(.quote-credit)');
+                const sourceEl = card.querySelector('.quote-source');
+                return {
+                    text: textEl ? textEl.textContent.trim().replace(/^“|”$/g, '') : '',
+                    author: sourceEl ? sourceEl.textContent.replace(/\s+/g, ' ').trim() : ''
+                };
+            })
+            .filter(quote => quote.text && quote.author);
+
+        const hasQuotes = quotes.length > 0;
+
+        // Build with text nodes, not innerHTML.
+        // A single wrapper keeps the flex container from splitting the text into columns.
+        const makeQuote = quote => {
+            const text = document.createElement('p');
+            text.textContent = `"${quote.text}"`;
+
+            const author = document.createElement('p');
+            author.className = 'quote-author';
+            author.textContent = `— ${quote.author}`;
+
+            const wrapper = document.createElement('div');
+            wrapper.append(text, author);
+            return wrapper;
+        };
 
         let lastIndex = -1;
+        let currentIndex = -1;
+
+        const show = index => {
+            quoteDisplay.replaceChildren(makeQuote(quotes[index]));
+            currentIndex = index;
+        };
 
         const showQuote = () => {
+            if (!hasQuotes) return;
+
             // Pick a random quote, but never the same one twice in a row.
             let index = Math.floor(Math.random() * quotes.length);
             if (quotes.length > 1 && index === lastIndex) {
                 index = (index + 1) % quotes.length;
             }
             lastIndex = index;
-
-            const quote = quotes[index];
-
-            // Build with text nodes, not innerHTML.
-            // A single wrapper keeps the flex container from splitting the text into columns.
-            const wrapper = document.createElement('div');
-            wrapper.append(
-                document.createTextNode(`"${quote.text}"`),
-                document.createElement('br'),
-                document.createElement('br'),
-                document.createTextNode(`— ${quote.author}`)
-            );
-            quoteDisplay.replaceChildren(wrapper);
+            show(index);
         };
 
+        // Give the box a steady height: measure the tallest quote at this width
+        // and reserve that height, so pressing the button cannot move the page.
+        const reserveHeight = () => {
+            if (!hasQuotes) return;
+
+            const previous = currentIndex;
+            let tallest = 0;
+
+            quoteDisplay.style.minHeight = '0';
+            quotes.forEach((quote, index) => {
+                quoteDisplay.replaceChildren(makeQuote(quote));
+                tallest = Math.max(tallest, quoteDisplay.offsetHeight);
+            });
+            quoteDisplay.style.minHeight = `${Math.ceil(tallest)}px`;
+
+            if (previous >= 0) show(previous);
+        };
+
+        if (!hasQuotes) quoteDisplay.textContent = 'No quotes found on this page.';
+
+        reserveHeight();
         showQuote();
         newQuoteBtn.addEventListener('click', showQuote);
+
+        // The tallest quote changes with the screen width, so measure again after a resize.
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(reserveHeight, 150);
+        });
     }
 
 });

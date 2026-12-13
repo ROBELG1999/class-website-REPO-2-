@@ -19,7 +19,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 - `js/script.js` — theme switch, mobile menu, street log, gallery, form checks and the random quote list.
 - `images/` — the 18 photos the site uses.
 - `images/covers/` — 14 music and game covers, shown with the button on `gallery-2.html`.
-- `images/badges/` — the 44 px square badges on `voices.html`. One naming rule: `person-<name>.jpg` for photos of speakers (from Wikimedia Commons) and `cover-<game>.jpg` for crops of game covers. The anime quotes use a CSS title tile with the work name, so no cover art is copied.
+- `images/badges/` — the square badges on `voices.html`. One naming rule: `person-<name>.jpg` for photos of speakers (from Wikimedia Commons) and `cover-<work>.jpg` for crops of game and anime covers. The cover art belongs to the publishers and is used here for study only.
 - `favicon.svg` — browser tab icon.
 
 ## Features
@@ -28,7 +28,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 - Mobile menu with keyboard support (Escape closes it).
 - Skip link and visible focus rings for keyboard users.
 - Contact form that checks the name, the email and the message length.
-- Random quote from a fixed list in `js/script.js`. There is no network request, so the text is always safe.
+- Random quote that reads the quote cards on `voices.html`, so the button and the page can never drift apart. There is no network request, so the text is always safe.
 
 ## Run locally
 
