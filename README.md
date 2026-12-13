@@ -19,6 +19,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 - `js/script.js` — theme switch, mobile menu, street log, gallery, form checks and the random quote list.
 - `images/` — the 18 photos the site uses.
 - `images/covers/` — 14 music and game covers, shown with the button on `gallery-2.html`.
+- `images/covers/thumbs/` — small square crops of three game covers, used as badges on `voices.html`.
+- `images/people/` — small square photos of four quote speakers, from Wikimedia Commons.
 - `favicon.svg` — browser tab icon.
 
 ## Features

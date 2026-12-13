@@ -163,14 +163,15 @@ main { min-height: 80vh; }
 .project-card img { width: 100%; height: auto; border-bottom: 2px solid var(--accent-color); margin-bottom: var(--space-2); }
 .project-card h2 { font-size: 1.5rem; margin-bottom: var(--space-1); color: var(--text-main); }
 
-/* Quotes on the About page */
+/* Quotes on the Voices page */
 #voices-section { max-width: 1400px; margin: 0 auto var(--space-6); padding: var(--space-6) 5% 0; border-top: 2px dashed var(--dot-color); }
 .quote-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-3); }
 .quote-list blockquote { height: 100%; background-color: var(--card-bg); border: 1px solid var(--dot-color); border-left: 5px solid var(--accent-color); padding: var(--space-3); }
 .quote-list blockquote p { margin-bottom: var(--space-2); font-size: 1.05rem; }
 .quote-list .quote-source { margin: 0; font-size: 0.9rem; }
 .quote-avatar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: var(--space-2); border: 2px solid var(--accent-color); border-radius: 50%; color: var(--accent-color); font-family: var(--font-display); font-size: 1rem; letter-spacing: 1px; }
-img.quote-avatar { display: block; object-fit: cover; padding: 0; background: var(--card-bg); }
+img.quote-avatar { display: block; object-fit: cover; background: var(--card-bg); }
+img.quote-avatar--cover { border-radius: 4px; }
 .quote-credit { margin: var(--space-1) 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-main); }
 .quote-credit a { color: inherit; }
 body.page-voices #voices-section { border-top: 0; padding-top: var(--space-4); }
