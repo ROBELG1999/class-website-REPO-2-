@@ -416,8 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================
        10. QUOTE GROUP JUMP LINKS
        ========================================== */
-    // Move focus to the group heading, so a keyboard user carries on from there
-    // and not from the top of the page. The browser still does the scrolling.
+    // Move focus to the heading so the next Tab starts in that group. The browser still scrolls.
     document.querySelectorAll('.quote-jump a').forEach(link => {
         link.addEventListener('click', () => {
             const target = document.querySelector(link.getAttribute('href'));
