@@ -337,23 +337,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (quoteDisplay && newQuoteBtn) {
         quoteDisplay.setAttribute('aria-live', 'polite');
 
-        // Read the quote cards that are already on the page, so the button
-        // can never drift from the list above. There is no second copy of the data.
+        // The quotes come from the cards above, so there is no second copy of the text.
+        // In every card the first <p> is the quote and .quote-source is the credit.
         const quotes = [...document.querySelectorAll('.quote-list blockquote')]
             .map(card => {
-                const textEl = card.querySelector('p:not(.quote-source):not(.quote-credit)');
-                const sourceEl = card.querySelector('.quote-source');
+                const text = card.querySelector('p');
+                const source = card.querySelector('.quote-source');
                 return {
-                    text: textEl ? textEl.textContent.trim().replace(/^“|”$/g, '') : '',
-                    author: sourceEl ? sourceEl.textContent.replace(/\s+/g, ' ').trim() : ''
+                    text: text ? text.textContent.trim().replace(/^“|”$/g, '') : '',
+                    author: source ? source.textContent.replace(/\s+/g, ' ').trim() : ''
                 };
             })
             .filter(quote => quote.text && quote.author);
 
-        const hasQuotes = quotes.length > 0;
+        // This is the last block, so stop here when the page has no quote cards.
+        if (!quotes.length) {
+            quoteDisplay.textContent = 'No quotes found on this page.';
+            return;
+        }
 
-        // Build with text nodes, not innerHTML.
-        // A single wrapper keeps the flex container from splitting the text into columns.
+        // One wrapper, so the flex container does not split the text into columns.
         const makeQuote = quote => {
             const text = document.createElement('p');
             text.textContent = `"${quote.text}"`;
@@ -367,45 +370,36 @@ document.addEventListener('DOMContentLoaded', () => {
             return wrapper;
         };
 
-        let lastIndex = -1;
-        let currentIndex = -1;
+        // The number of the quote on screen. -1 means none is shown yet.
+        let shown = -1;
 
         const show = index => {
             quoteDisplay.replaceChildren(makeQuote(quotes[index]));
-            currentIndex = index;
+            shown = index;
         };
 
         const showQuote = () => {
-            if (!hasQuotes) return;
-
-            // Pick a random quote, but never the same one twice in a row.
+            // Pick a random quote, but never the one already on screen.
             let index = Math.floor(Math.random() * quotes.length);
-            if (quotes.length > 1 && index === lastIndex) {
-                index = (index + 1) % quotes.length;
-            }
-            lastIndex = index;
+            if (index === shown) index = (index + 1) % quotes.length;
             show(index);
         };
 
-        // Give the box a steady height: measure the tallest quote at this width
-        // and reserve that height, so pressing the button cannot move the page.
+        // The box keeps one height: measure the tallest quote at this width
+        // and reserve that height, so the button cannot move the page.
         const reserveHeight = () => {
-            if (!hasQuotes) return;
-
-            const previous = currentIndex;
+            const previous = shown;
             let tallest = 0;
 
             quoteDisplay.style.minHeight = '0';
-            quotes.forEach((quote, index) => {
+            quotes.forEach(quote => {
                 quoteDisplay.replaceChildren(makeQuote(quote));
                 tallest = Math.max(tallest, quoteDisplay.offsetHeight);
             });
-            quoteDisplay.style.minHeight = `${Math.ceil(tallest)}px`;
+            quoteDisplay.style.minHeight = `${tallest}px`;
 
             if (previous >= 0) show(previous);
         };
-
-        if (!hasQuotes) quoteDisplay.textContent = 'No quotes found on this page.';
 
         reserveHeight();
         showQuote();

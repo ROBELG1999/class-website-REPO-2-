@@ -20,6 +20,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 - `images/` — the 18 photos the site uses.
 - `images/covers/` — 14 music and game covers, shown with the button on `gallery-2.html`.
 - `images/badges/` — the square badges on `voices.html`. One naming rule: `person-<name>.jpg` for photos of speakers (from Wikimedia Commons) and `cover-<work>.jpg` for crops of game and anime covers. The cover art belongs to the publishers and is used here for study only.
+- The `Gangsta.` and `PTSD Radio` lines are the official publisher text (VIZ Media and Kodansha) and a line from a 2023 Anime News Network interview with Masaaki Nakayama. The card shows the source.
 - `favicon.svg` — browser tab icon.
 
 ## Features
