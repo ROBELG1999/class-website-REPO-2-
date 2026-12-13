@@ -152,13 +152,15 @@ main { min-height: 80vh; }
 #gallery-header { padding: var(--space-6) 5% var(--space-4); text-align: center; }
 
 /* Projects Grid */
-.gallery-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); padding: 0 5% var(--space-8); max-width: 1400px; margin: 0 auto; }
+/* Columns keep each photo at its own height, so tall phone photos are not cropped */
+.gallery-grid { columns: 1; column-gap: var(--space-4); padding: 0 5% var(--space-8); max-width: 1400px; margin: 0 auto; }
 .project-card {
     background-color: var(--card-bg); border: 1px solid var(--dot-color); border-radius: 4px; padding: var(--space-2);
+    margin-bottom: var(--space-4); break-inside: avoid;
     transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 .project-card:hover { border-color: var(--accent-color); transform: translateY(-4px); }
-.project-card img { width: 100%; height: 250px; object-fit: cover; border-bottom: 2px solid var(--accent-color); margin-bottom: var(--space-2); }
+.project-card img { width: 100%; height: auto; border-bottom: 2px solid var(--accent-color); margin-bottom: var(--space-2); }
 .project-card h2 { font-size: 1.5rem; margin-bottom: var(--space-1); color: var(--text-main); }
 
 /* Quotes on the About page */
@@ -240,13 +242,13 @@ footer { text-align: center; padding: var(--space-4); border-top: 2px solid var(
    6. RESPONSIVE QUERIES
    ========================================= */
 @media (min-width: 768px) {
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { columns: 2; }
     .quote-list { grid-template-columns: repeat(2, 1fr); }
     #primary-navigation { order: 2; }
 }
 
 @media (min-width: 1200px) {
-    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-grid { columns: 3; }
     .quote-list { grid-template-columns: repeat(3, 1fr); }
     .about-page-main { flex-direction: row; align-items: flex-start; max-width: 1400px; margin: 0 auto; }
     #about-me, #contact-section { flex: 1; }

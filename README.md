@@ -10,7 +10,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no depend
 | `index.html` | Home page with the "Decrypt Manifesto" button |
 | `projects.html` | My Street Log list and the photo gallery (page 1) |
 | `gallery-2.html` | The rest of the photos (page 2) |
-| `about.html` | About text, quotes from artists and musicians, contact form and a random quote from a public API |
+| `about.html` | About text, quotes from artists, manga, anime, games and musicians, contact form and a random quote from a public API |
 
 ## Files
 
